@@ -2695,6 +2695,19 @@ function ensureDefaults(){
     if(k && k.status!=='paid'){ k.status = 'paid'; k.note = 'שולם: מקדמה ฿6,075 ב-Wise, והיתרה ฿6,075 במזומן בהגעה ב-26/11 · '+(k.note||''); }
     STATE.money.spend2711 = true;
   }
+  // 29/11: שייט שקיעה עם פלנקטון זוהר ב-2/12, במקום השקיעה בנופרט טארה — פעם אחת
+  if(STATE.shared && window.SHARED_SEED && !STATE.shared.applied2911plankton){
+    const seedDay = window.SHARED_SEED.days.find(d=>d.date==='2026-12-02' && d.owner!=='talia');
+    (STATE.shared.days||[]).filter(d=>d.date==='2026-12-02' && d.owner!=='talia').forEach(day=>{
+      if(seedDay) day.summary = seedDay.summary;
+      (day.rows||[]).forEach(r=>{
+        if(!['s_h2_1','s_h2_2','s_h2_3'].includes(r.id) || !seedDay) return;
+        const sr = seedDay.rows.find(x=>x.id===r.id); if(!sr) return;
+        ['time','dur','act','loc','cat','baht','status','link','notes'].forEach(k=>{ r[k] = sr[k]; });
+      });
+    });
+    STATE.shared.applied2911plankton = true;
+  }
   // המפה של טליה ומל בגוגל מפות — המקומות נטענים ממנה בכל פתיחה
   if(STATE.shared && !(STATE.shared.mapLists||[]).some(m=>m.id==='wHPaAtsYL2pmB4xARWodPA')){
     (STATE.shared.mapLists = STATE.shared.mapLists||[]).push({id:'wHPaAtsYL2pmB4xARWodPA', title:'טליה ומל כובשות את המזרח 👯🌺✈️', note:'הרשימה של טליה ומל בגוגל מפות · כל מקום שנשמר שם מופיע כאן'});

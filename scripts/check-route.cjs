@@ -52,7 +52,7 @@ assert.ok(d26.rows.find(r => r.id === 's_4_7').time < '17:00', 'on a boat before
 assert.equal(d26.rows.find(r => r.id === 's_4_12').time, '16:00');
 // Ao Nang four nights; 2/12 is a quiet beach day (no Phi Phi).
 const d2 = day(run, '2026-12-02');
-assert.ok(d2.rows.some(r => /יום חוף רגוע/.test(r.act)) && !d2.rows.some(r => /מאיה ביי/.test(r.act)));
+assert.ok(d2.rows.some(r => /חוף רגוע/.test(r.act)) && d2.rows.some(r => /פלנקטון/.test(r.act)) && !d2.rows.some(r => /מאיה ביי/.test(r.act)));
 assert.ok(d2.rows.some(r => /COSI/.test(r.act) && r.cat === 'לינה' && r.status === 'מוזמן'));
 // Khao Sok: the lake on 3/12 (Laguna Seaview, Siam Tour), River Lodge on 4/12; Kalima 5–9/12.
 assert.equal(day(run, '2026-12-03').rows.find(r => r.id === 's_g5_1').status, 'מוזמן');
