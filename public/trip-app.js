@@ -2723,6 +2723,26 @@ function ensureDefaults(){
     SPEND_3011().forEach(x=>{ if(!STATE.money.expenses.some(e=>e.title===x.title && e.date===x.date && e.amount===x.amount)) STATE.money.expenses.push(x); });
     STATE.money.spend3011 = true;
   }
+  // 30/11: קלונג רוט ב-10:30 (הוזמן), ריילאי עבר לאחר הצהריים, ופלנקטון מריילאי כאופציה — פעם אחת
+  if(STATE.shared && window.SHARED_SEED && !STATE.shared.applied3011klongroot){
+    const seedDay = window.SHARED_SEED.days.find(d=>d.date==='2026-11-30' && d.owner!=='talia');
+    (STATE.shared.days||[]).filter(d=>d.date==='2026-11-30' && d.owner!=='talia').forEach(day=>{
+      if(!seedDay) return;
+      day.summary = seedDay.summary;
+      const ids = ['s_8_1','s_8_3','s_8_4','s_8_5','s_8_6'];
+      (day.rows||[]).forEach(r=>{
+        if(!ids.includes(r.id)) return;
+        const sr = seedDay.rows.find(x=>x.id===r.id); if(!sr) return;
+        ['time','dur','act','loc','status','notes'].forEach(k=>{ if(k in sr) r[k] = sr[k]; });
+      });
+      ['s_8_klongroot','s_8_plankton'].forEach(id=>{
+        if(day.rows.some(r=>r.id===id)) return;
+        const sr = seedDay.rows.find(x=>x.id===id); if(sr) day.rows.push(JSON.parse(JSON.stringify(sr)));
+      });
+      day.rows.sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
+    });
+    STATE.shared.applied3011klongroot = true;
+  }
   // המפה של טליה ומל בגוגל מפות — המקומות נטענים ממנה בכל פתיחה
   if(STATE.shared && !(STATE.shared.mapLists||[]).some(m=>m.id==='wHPaAtsYL2pmB4xARWodPA')){
     (STATE.shared.mapLists = STATE.shared.mapLists||[]).push({id:'wHPaAtsYL2pmB4xARWodPA', title:'טליה ומל כובשות את המזרח 👯🌺✈️', note:'הרשימה של טליה ומל בגוגל מפות · כל מקום שנשמר שם מופיע כאן'});

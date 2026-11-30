@@ -2320,53 +2320,24 @@ window.SHARED_SEED = {
      "managed": true
     },
     {
-     "time": "08:40",
-     "dur": "0:20",
-     "act": "לונגטייל לריילאי מערב",
-     "loc": "אאו נאנג → ריילאי",
-     "cat": "תחבורה",
-     "baht": 0,
-     "status": "משלמים במקום",
-     "link": "https://www.google.com/maps/search/?api=1&query=Railay+Beach+Krabi",
-     "notes": "฿150 לאדם · יוצאים כשמתמלאת סירה",
-     "id": "s_8_1",
-     "done": false,
-     "priceEstimate": {
-      "kind": "included",
-      "basis": "העברה לריילאי כלולה במחירון Real Rocks ששימש לאומדן הטיפוס. אם בוחרים ספק אחר יש להוסיף אותה.",
-      "lowFactor": 1,
-      "highFactor": 1,
-      "sourceUrl": "https://www.realrocksclimbing.com/group-course/",
-      "checked": "2026-09-14"
-     }
-    },
-    {
-     "time": "09:10",
-     "dur": "3:30",
-     "act": "בוקר בחוף פרה נאנג",
-     "loc": "ריילאי",
+     "time": "10:30",
+     "dur": "3:00",
+     "act": "קיאקים בקלונג רוט — לגונה צלולה, שחייה, האכלת דגים ותצפית 360°",
+     "loc": "קלונג רוט · Klong Namsai",
      "cat": "אטרקציות",
-     "baht": null,
-     "status": "משלמים במקום",
-     "link": "https://www.google.com/maps/search/?api=1&query=Phra+Nang+Cave+Beach+Railay+Krabi",
-     "notes": "הולכים מריילאי מערב בשביל לאורך הצוק, 10 דקות · המערה עם הפאלוסים בקצה החוף · מוקדם בבוקר עוד שקט",
-     "id": "s_8_4",
+     "baht": 1200,
+     "status": "מוזמן",
+     "link": "",
+     "notes": "הוזמן בדוכן ב-29/11 · ฿1,200 לשניים, במזומן · איסוף מ-COSI ב-10:30, חזרה בערך ב-13:30 · לבדוק אם דמי הכניסה כלולים",
+     "id": "s_8_klongroot",
      "done": false,
-     "wiki": "Phra Nang Cave Beach",
-     "priceEstimate": {
-      "kind": "no-extra",
-      "basis": "לא הוקצה חיוב נפרד לפעולה הזאת; חיובים כלולים מופיעים בחבילה או בהזמנה.",
-      "lowFactor": 1,
-      "highFactor": 1,
-      "sourceUrl": "",
-      "checked": "2026-09-14"
-     }
+     "managed": true
     },
     {
-     "time": "12:45",
-     "dur": "1:00",
-     "act": "צהריים בריילאי",
-     "loc": "ריילאי מזרח",
+     "time": "13:45",
+     "dur": "0:30",
+     "act": "צהריים קלים לפני הסירה",
+     "loc": "אאו נאנג",
      "cat": "אוכל",
      "baht": 500,
      "status": "משלמים במקום",
@@ -2385,14 +2356,35 @@ window.SHARED_SEED = {
     },
     {
      "time": "14:15",
+     "dur": "0:20",
+     "act": "לונגטייל לריילאי מערב",
+     "loc": "אאו נאנג → ריילאי",
+     "cat": "תחבורה",
+     "baht": 0,
+     "status": "משלמים במקום",
+     "link": "https://www.google.com/maps/search/?api=1&query=Railay+Beach+Krabi",
+     "notes": "฿150 לאדם · יוצאים כשמתמלאת סירה · מהחוף של אאו נאנג",
+     "id": "s_8_1",
+     "done": false,
+     "priceEstimate": {
+      "kind": "included",
+      "basis": "העברה לריילאי כלולה במחירון Real Rocks ששימש לאומדן הטיפוס. אם בוחרים ספק אחר יש להוסיף אותה.",
+      "lowFactor": 1,
+      "highFactor": 1,
+      "sourceUrl": "https://www.realrocksclimbing.com/group-course/",
+      "checked": "2026-09-14"
+     }
+    },
+    {
+     "time": "14:15",
      "dur": "1:45",
      "act": "תצפית ריילאי והלגונה הנסתרת",
      "loc": "ריילאי מזרח",
      "cat": "אטרקציות",
      "baht": null,
-     "status": "משלמים במקום",
+     "status": "אופציונלי",
      "link": "https://www.google.com/maps/search/?api=1&query=Railay+Viewpoint+and+Lagoon",
-     "notes": "חינם · טיפוס בוץ אנכי בחבלים, 20 דק׳ למעלה · נעליים עם אחיזה · לוותר בגשם",
+     "notes": "ירד מהתוכנית ב-30/11 — אין זמן אחרי קלונג רוט, וטיפוס בחבלים לא מומלץ עם הגב",
      "id": "s_8_5",
      "done": false,
      "priceEstimate": {
@@ -2405,7 +2397,29 @@ window.SHARED_SEED = {
      }
     },
     {
-     "time": "18:15",
+     "time": "14:45",
+     "dur": "3:15",
+     "act": "אחר צהריים בחוף פרה נאנג",
+     "loc": "ריילאי",
+     "cat": "אטרקציות",
+     "baht": null,
+     "status": "משלמים במקום",
+     "link": "https://www.google.com/maps/search/?api=1&query=Phra+Nang+Cave+Beach+Railay+Krabi",
+     "notes": "הולכים מריילאי מערב בשביל לאורך הצוק, 10 דקות · המערה בקצה החוף · שקיעה ב-18:04 בריילאי מערב",
+     "id": "s_8_4",
+     "done": false,
+     "wiki": "Phra Nang Cave Beach",
+     "priceEstimate": {
+      "kind": "no-extra",
+      "basis": "לא הוקצה חיוב נפרד לפעולה הזאת; חיובים כלולים מופיעים בחבילה או בהזמנה.",
+      "lowFactor": 1,
+      "highFactor": 1,
+      "sourceUrl": "",
+      "checked": "2026-09-14"
+     }
+    },
+    {
+     "time": "18:30",
      "dur": "0:20",
      "act": "לונגטייל חזרה",
      "loc": "ריילאי → אאו נאנג",
@@ -2413,7 +2427,7 @@ window.SHARED_SEED = {
      "baht": 0,
      "status": "משלמים במקום",
      "link": "",
-     "notes": "אחרי השקיעה בריילאי מערב (18:04) · ฿200 לאדם אחרי החשכה · לסכם שעת חזרה עם הסירן מראש",
+     "notes": "אחרי השקיעה בריילאי מערב (18:04) · ฿200 לאדם אחרי החשכה · אם עושים פלנקטון מריילאי, הסירה שלהם מחזירה לאאו נאנג",
      "id": "s_8_6",
      "done": false,
      "priceEstimate": {
@@ -2445,6 +2459,20 @@ window.SHARED_SEED = {
       "sourceUrl": "",
       "checked": "2026-10-31"
      },
+     "managed": true
+    },
+    {
+     "time": "19:00",
+     "dur": "1:30",
+     "act": "פלנקטון זוהר — איסוף מריילאי",
+     "loc": "ריילאי",
+     "cat": "אטרקציות",
+     "baht": 1600,
+     "status": "אופציונלי",
+     "link": "",
+     "notes": "Amazing Andaman Sea Tour (Mr. Kon ‎099-484-3285) · ฿800 לאדם, בלי דמי פארק · איסוף מריילאי ב-19:00, חזרה לאאו נאנג ב-20:30 · אם לא הוזמן — אפשר ב-2/12 עם איסוף מאאו נאנג ב-17:00",
+     "id": "s_8_plankton",
+     "done": false,
      "managed": true
     },
     {
@@ -2521,7 +2549,7 @@ window.SHARED_SEED = {
      "managed": true
     }
    ],
-   "summary": "יום ריילאי — חוף פרה נאנג והתצפית",
+   "summary": "קלונג רוט בבוקר, ריילאי אחר הצהריים ושקיעה",
    "id": "day_8",
    "sun": {
     "rise": "06:23",
