@@ -503,6 +503,9 @@ const SPEND_3011 = () => [
   {id:uid('x'), date:"2026-11-30", title:"7-11 · קראבי", category:"food", amount:612, currency:"THB", paidBy:"talia", split:"ratio", status:"paid", note:"באשראי"},
   {id:uid('x'), date:"2026-11-30", title:"קו יאו נוי ואאו נאנג 28–30/11 · מזומן", category:"food", amount:6400, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"סך המזומן עד 30/11 הוא ฿22,300 · כאן מה שנוסף מאז ฿15,900 · כולל ספידבוט לאאו נאנג וקיאקים בקלונג רוט (฿1,200)"}
 ];
+const SPEND_0212 = () => [
+  {id:uid('x'), date:"2026-12-02", title:"עמלת כספומט · משיכת ฿20,000", category:"other", amount:350, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"המזומן בכיס אחרי המשיכה: ฿26,900"}
+];
 const NEW_TASKS_36 = () => [
   {id:uid('m'), owner:"itai", status:"todo", category:"הזמנות", countryId:"thailand", order:13.32, priority:"גבוהה", deadline:"2026-11-26",
    title:"לשלם ל-Siam Tour את היתרה, ฿7,500", notes:"הזמנה 5946 · voucher 8044 · בכרטיס דרך הקישור של לוקאס או ב-Wise · לשלוח צילום מסך בוואטסאפ", link:""},
@@ -739,6 +742,7 @@ function seedData(){
       cash2511:true,
       spend2711:true,
       spend3011:true,
+      spend0212:true,
       prepay2211:true,
       rate:0.08981,                 // ฿1 בשקלים
       rateChecked:"2026-09-10",      // מתי נבדק — משמש לאזהרה כשהוא מתיישן
@@ -757,7 +761,7 @@ function seedData(){
         KALIMA_EXTRA_EXPENSE(),
         {id:uid('x'), date:"2026-12-09", title:"Eleven Bangkok Sukhumvit 11 · 9–12/12", category:"accommodation",
          amount:8411.85, currency:"THB", paidBy:"itai", split:"ratio", status:"due", note:ELEVEN_NOTE_32},
-        ...EXPENSES_32(), EXPENSE_36(), ...SPEND_2411(), ...SPEND_2511(), ...SPEND_2711(), ...SPEND_3011()
+        ...EXPENSES_32(), EXPENSE_36(), ...SPEND_2411(), ...SPEND_2511(), ...SPEND_2711(), ...SPEND_3011(), ...SPEND_0212()
       ],
       settlements:[{id:'s-talia-prepay', from:'talia', to:'itai', amount:4766, date:'2026-11-22', note:'לפני הטיול, על מה שהוזמן מראש'}]
     },
@@ -2749,6 +2753,11 @@ function ensureDefaults(){
     (STATE.shared.bookings||[]).forEach(b=>{ Object.keys(b).forEach(k=>{ b[k]=swap(b[k]); }); });
     (STATE.shared.days||[]).forEach(d=>(d.rows||[]).forEach(r=>{ r.notes = swap(r.notes); }));
     STATE.shared.applied0212grabref = true;
+  }
+  // 2/12: עמלת הכספומט על משיכת ฿20,000
+  if(STATE.money && STATE.money.expenses && !STATE.money.spend0212){
+    SPEND_0212().forEach(x=>{ if(!STATE.money.expenses.some(e=>e.title===x.title && e.date===x.date)) STATE.money.expenses.push(x); });
+    STATE.money.spend0212 = true;
   }
   // המפה של טליה ומל בגוגל מפות — המקומות נטענים ממנה בכל פתיחה
   if(STATE.shared && !(STATE.shared.mapLists||[]).some(m=>m.id==='wHPaAtsYL2pmB4xARWodPA')){
