@@ -514,6 +514,9 @@ const SPEND_0212B = () => [
   {id:uid('x'), date:"2026-12-02", title:"7-11 · Ao Nang Night Plaza · 2/12", category:"food", amount:319, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"באשראי"},
   {id:uid('x'), date:"2026-12-02", title:"Much and Mellow · 2/12 ב׳", category:"food", amount:1600, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"באשראי"}
 ];
+const SPEND_0212C = () => [
+  {id:uid('x'), date:"2026-12-02", title:"אאו נאנג 30/11–2/12 · מזומן", category:"food", amount:5680, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"נשארו ฿7,700 מה-฿30,000, נוספו ฿3,350 מ-$100 שהבאת מהארץ ו-฿20,000 מהכספומט, ונשארו ฿25,370"}
+];
 const NEW_TASKS_36 = () => [
   {id:uid('m'), owner:"itai", status:"todo", category:"הזמנות", countryId:"thailand", order:13.32, priority:"גבוהה", deadline:"2026-11-26",
    title:"לשלם ל-Siam Tour את היתרה, ฿7,500", notes:"הזמנה 5946 · voucher 8044 · בכרטיס דרך הקישור של לוקאס או ב-Wise · לשלוח צילום מסך בוואטסאפ", link:""},
@@ -753,6 +756,7 @@ function seedData(){
       spend0212:true,
       spend0212b:true,
       spend0212c:true,
+      cash0212:true,
       prepay2211:true,
       rate:0.08981,                 // ฿1 בשקלים
       rateChecked:"2026-09-10",      // מתי נבדק — משמש לאזהרה כשהוא מתיישן
@@ -771,7 +775,7 @@ function seedData(){
         KALIMA_EXTRA_EXPENSE(),
         {id:uid('x'), date:"2026-12-09", title:"Eleven Bangkok Sukhumvit 11 · 9–12/12", category:"accommodation",
          amount:8411.85, currency:"THB", paidBy:"itai", split:"ratio", status:"due", note:ELEVEN_NOTE_32},
-        ...EXPENSES_32(), EXPENSE_36(), ...SPEND_2411(), ...SPEND_2511(), ...SPEND_2711(), ...SPEND_3011(), ...SPEND_0212(), ...SPEND_0212B()
+        ...EXPENSES_32(), EXPENSE_36(), ...SPEND_2411(), ...SPEND_2511(), ...SPEND_2711(), ...SPEND_3011(), ...SPEND_0212(), ...SPEND_0212B(), ...SPEND_0212C()
       ],
       settlements:[{id:'s-talia-prepay', from:'talia', to:'itai', amount:4766, date:'2026-11-22', note:'לפני הטיול, על מה שהוזמן מראש'}]
     },
@@ -2778,6 +2782,11 @@ function ensureDefaults(){
   if(STATE.money && STATE.money.expenses && !STATE.money.spend0212c){
     SPEND_0212B().filter(x=>x.date==='2026-11-30').forEach(x=>{ if(!STATE.money.expenses.some(e=>e.title===x.title && e.date===x.date)) STATE.money.expenses.push(x); });
     STATE.money.spend0212c = true;
+  }
+  // 2/12 בלילה: נשארו ฿25,370 במזומן
+  if(STATE.money && STATE.money.expenses && !STATE.money.cash0212){
+    SPEND_0212C().forEach(x=>{ if(!STATE.money.expenses.some(e=>e.title===x.title)) STATE.money.expenses.push(x); });
+    STATE.money.cash0212 = true;
   }
   // המפה של טליה ומל בגוגל מפות — המקומות נטענים ממנה בכל פתיחה
   if(STATE.shared && !(STATE.shared.mapLists||[]).some(m=>m.id==='wHPaAtsYL2pmB4xARWodPA')){
