@@ -507,6 +507,7 @@ const SPEND_0212 = () => [
   {id:uid('x'), date:"2026-12-02", title:"עמלת כספומט · משיכת ฿20,000", category:"other", amount:350, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"המזומן בכיס אחרי המשיכה: ฿26,900"}
 ];
 const SPEND_0212B = () => [
+  {id:uid('x'), date:"2026-11-30", title:"מקדונלד׳ס · קראבי · 30/11", category:"food", amount:210, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"באשראי"},
   {id:uid('x'), date:"2026-12-01", title:"Much and Mellow · 1/12", category:"food", amount:1500, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"באשראי"},
   {id:uid('x'), date:"2026-12-01", title:"7-11 · Ao Nang Night Plaza · 1/12", category:"food", amount:248, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"באשראי"},
   {id:uid('x'), date:"2026-12-02", title:"Much and Mellow · 2/12 א׳", category:"food", amount:1300, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"באשראי"},
@@ -751,6 +752,7 @@ function seedData(){
       spend3011:true,
       spend0212:true,
       spend0212b:true,
+      spend0212c:true,
       prepay2211:true,
       rate:0.08981,                 // ฿1 בשקלים
       rateChecked:"2026-09-10",      // מתי נבדק — משמש לאזהרה כשהוא מתיישן
@@ -2771,6 +2773,11 @@ function ensureDefaults(){
   if(STATE.money && STATE.money.expenses && !STATE.money.spend0212b){
     SPEND_0212B().forEach(x=>{ if(!STATE.money.expenses.some(e=>e.title===x.title && e.date===x.date)) STATE.money.expenses.push(x); });
     STATE.money.spend0212b = true;
+  }
+  // 2/12: מקדונלד׳ס של איתי מ-30/11, שנוסף אחרי spend0212b
+  if(STATE.money && STATE.money.expenses && !STATE.money.spend0212c){
+    SPEND_0212B().filter(x=>x.date==='2026-11-30').forEach(x=>{ if(!STATE.money.expenses.some(e=>e.title===x.title && e.date===x.date)) STATE.money.expenses.push(x); });
+    STATE.money.spend0212c = true;
   }
   // המפה של טליה ומל בגוגל מפות — המקומות נטענים ממנה בכל פתיחה
   if(STATE.shared && !(STATE.shared.mapLists||[]).some(m=>m.id==='wHPaAtsYL2pmB4xARWodPA')){
