@@ -506,6 +506,13 @@ const SPEND_3011 = () => [
 const SPEND_0212 = () => [
   {id:uid('x'), date:"2026-12-02", title:"עמלת כספומט · משיכת ฿20,000", category:"other", amount:350, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"המזומן בכיס אחרי המשיכה: ฿26,900"}
 ];
+const SPEND_0212B = () => [
+  {id:uid('x'), date:"2026-12-01", title:"Much and Mellow · 1/12", category:"food", amount:1500, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"באשראי"},
+  {id:uid('x'), date:"2026-12-01", title:"7-11 · Ao Nang Night Plaza · 1/12", category:"food", amount:248, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"באשראי"},
+  {id:uid('x'), date:"2026-12-02", title:"Much and Mellow · 2/12 א׳", category:"food", amount:1300, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"באשראי"},
+  {id:uid('x'), date:"2026-12-02", title:"7-11 · Ao Nang Night Plaza · 2/12", category:"food", amount:319, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"באשראי"},
+  {id:uid('x'), date:"2026-12-02", title:"Much and Mellow · 2/12 ב׳", category:"food", amount:1600, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"באשראי"}
+];
 const NEW_TASKS_36 = () => [
   {id:uid('m'), owner:"itai", status:"todo", category:"הזמנות", countryId:"thailand", order:13.32, priority:"גבוהה", deadline:"2026-11-26",
    title:"לשלם ל-Siam Tour את היתרה, ฿7,500", notes:"הזמנה 5946 · voucher 8044 · בכרטיס דרך הקישור של לוקאס או ב-Wise · לשלוח צילום מסך בוואטסאפ", link:""},
@@ -743,6 +750,7 @@ function seedData(){
       spend2711:true,
       spend3011:true,
       spend0212:true,
+      spend0212b:true,
       prepay2211:true,
       rate:0.08981,                 // ฿1 בשקלים
       rateChecked:"2026-09-10",      // מתי נבדק — משמש לאזהרה כשהוא מתיישן
@@ -761,7 +769,7 @@ function seedData(){
         KALIMA_EXTRA_EXPENSE(),
         {id:uid('x'), date:"2026-12-09", title:"Eleven Bangkok Sukhumvit 11 · 9–12/12", category:"accommodation",
          amount:8411.85, currency:"THB", paidBy:"itai", split:"ratio", status:"due", note:ELEVEN_NOTE_32},
-        ...EXPENSES_32(), EXPENSE_36(), ...SPEND_2411(), ...SPEND_2511(), ...SPEND_2711(), ...SPEND_3011(), ...SPEND_0212()
+        ...EXPENSES_32(), EXPENSE_36(), ...SPEND_2411(), ...SPEND_2511(), ...SPEND_2711(), ...SPEND_3011(), ...SPEND_0212(), ...SPEND_0212B()
       ],
       settlements:[{id:'s-talia-prepay', from:'talia', to:'itai', amount:4766, date:'2026-11-22', note:'לפני הטיול, על מה שהוזמן מראש'}]
     },
@@ -2758,6 +2766,11 @@ function ensureDefaults(){
   if(STATE.money && STATE.money.expenses && !STATE.money.spend0212){
     SPEND_0212().forEach(x=>{ if(!STATE.money.expenses.some(e=>e.title===x.title && e.date===x.date)) STATE.money.expenses.push(x); });
     STATE.money.spend0212 = true;
+  }
+  // 2/12 בערב: אשראי של איתי 1–2/12
+  if(STATE.money && STATE.money.expenses && !STATE.money.spend0212b){
+    SPEND_0212B().forEach(x=>{ if(!STATE.money.expenses.some(e=>e.title===x.title && e.date===x.date)) STATE.money.expenses.push(x); });
+    STATE.money.spend0212b = true;
   }
   // המפה של טליה ומל בגוגל מפות — המקומות נטענים ממנה בכל פתיחה
   if(STATE.shared && !(STATE.shared.mapLists||[]).some(m=>m.id==='wHPaAtsYL2pmB4xARWodPA')){
