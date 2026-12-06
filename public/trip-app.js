@@ -2788,6 +2788,19 @@ function ensureDefaults(){
     SPEND_0212C().forEach(x=>{ if(!STATE.money.expenses.some(e=>e.title===x.title)) STATE.money.expenses.push(x); });
     STATE.money.cash0212 = true;
   }
+  // 6/12: סימילן ב-7/12 בוטל בגלל הפריחה — פעם אחת
+  if(STATE.shared && window.SHARED_SEED && !STATE.shared.applied0612similan){
+    const seedDay = window.SHARED_SEED.days.find(d=>d.date==='2026-12-07' && d.owner!=='talia');
+    (STATE.shared.days||[]).filter(d=>d.date==='2026-12-07' && d.owner!=='talia').forEach(day=>{
+      if(!seedDay) return;
+      day.summary = seedDay.summary;
+      (day.rows||[]).forEach(r=>{
+        const sr = seedDay.rows.find(x=>x.id===r.id); if(!sr) return;
+        if(/^סימילן|^ארוחת בוקר/.test(sr.act)) ['time','status','baht','notes'].forEach(k=>{ r[k] = sr[k]; });
+      });
+    });
+    STATE.shared.applied0612similan = true;
+  }
   // המפה של טליה ומל בגוגל מפות — המקומות נטענים ממנה בכל פתיחה
   if(STATE.shared && !(STATE.shared.mapLists||[]).some(m=>m.id==='wHPaAtsYL2pmB4xARWodPA')){
     (STATE.shared.mapLists = STATE.shared.mapLists||[]).push({id:'wHPaAtsYL2pmB4xARWodPA', title:'טליה ומל כובשות את המזרח 👯🌺✈️', note:'הרשימה של טליה ומל בגוגל מפות · כל מקום שנשמר שם מופיע כאן'});

@@ -628,7 +628,7 @@ assert.equal(bkk('STATE.masterChecklist.find(t=>t.title==="לסגור את צ׳�
   assert.ok(day(o, '2026-12-04').rows.some(r => r.id === 's_g4_stay'));
   assert.equal(o('wallet().expenses.filter(x=>/^Siam Tour · Laguna/.test(x.title)).length'), 1);
   assert.ok(o('STATE.masterChecklist.some(t=>t.title==="לשלם ל-Siam Tour את היתרה, ฿7,500")'));
-  assert.equal(day(o, '2026-12-07').rows.find(r => r.id === 's_g7_1').baht, 8000);
+  assert.equal(day(o, '2026-12-07').rows.find(r => r.id === 's_g7_1').status, 'בוטל'); // Similan cancelled 6/12 (rash)
   const settled = o('JSON.stringify(STATE)'); o('ensureDefaults();'); assert.equal(o('JSON.stringify(STATE)'), settled, 'once');
 }
 
