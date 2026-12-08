@@ -517,6 +517,17 @@ const SPEND_0212B = () => [
 const SPEND_0212C = () => [
   {id:uid('x'), date:"2026-12-02", title:"אאו נאנג 30/11–2/12 · מזומן", category:"food", amount:5680, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"נשארו ฿7,700 מה-฿30,000, נוספו ฿3,350 מ-$100 שהבאת מהארץ ו-฿20,000 מהכספומט, ונשארו ฿25,370"}
 ];
+const SPEND_0812 = () => [
+  {id:uid('x'), date:"2026-11-30", title:"Boogie Bar · קראבי", category:"food", amount:600, currency:"THB", paidBy:"talia", split:"ratio", status:"paid", note:"באשראי"},
+  {id:uid('x'), date:"2026-12-01", title:"SukSamran Massage · קראבי", category:"other", amount:618, currency:"THB", paidBy:"talia", split:"ratio", status:"paid", note:"באשראי"},
+  {id:uid('x'), date:"2026-12-02", title:"Decare Pharmacy · קראבי", category:"other", amount:695, currency:"THB", paidBy:"talia", split:"ratio", status:"paid", note:"באשראי"},
+  {id:uid('x'), date:"2026-12-02", title:"Watsons · קראבי", category:"other", amount:1820.2, currency:"THB", paidBy:"talia", split:"ratio", status:"paid", note:"באשראי"},
+  {id:uid('x'), date:"2026-12-03", title:"7-11 · רציף Ratchaprapha", category:"food", amount:953, currency:"THB", paidBy:"talia", split:"ratio", status:"paid", note:"באשראי"},
+  {id:uid('x'), date:"2026-12-05", title:"eSIM · Roamless ($20)", category:"other", amount:74, currency:"ILS", paidBy:"talia", split:"ratio", status:"paid", note:"באשראי"},
+  {id:uid('x'), date:"2026-12-05", title:"Kalima Resort · חיוב בקבלה", category:"food", amount:411.95, currency:"THB", paidBy:"talia", split:"ratio", status:"paid", note:"באשראי"},
+  {id:uid('x'), date:"2026-12-05", title:"Western Union · Takua Pa", category:"other", amount:349, currency:"THB", paidBy:"talia", split:"ratio", status:"paid", note:"באשראי"},
+  {id:uid('x'), date:"2026-12-08", title:"קאו סוק וקאו לאק 3–8/12 · מזומן", category:"food", amount:10990, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"מ-฿25,370 נשארו ฿14,380 ב-8/12"}
+];
 const NEW_TASKS_36 = () => [
   {id:uid('m'), owner:"itai", status:"todo", category:"הזמנות", countryId:"thailand", order:13.32, priority:"גבוהה", deadline:"2026-11-26",
    title:"לשלם ל-Siam Tour את היתרה, ฿7,500", notes:"הזמנה 5946 · voucher 8044 · בכרטיס דרך הקישור של לוקאס או ב-Wise · לשלוח צילום מסך בוואטסאפ", link:""},
@@ -757,6 +768,7 @@ function seedData(){
       spend0212b:true,
       spend0212c:true,
       cash0212:true,
+      spend0812:true,
       prepay2211:true,
       rate:0.08981,                 // ฿1 בשקלים
       rateChecked:"2026-09-10",      // מתי נבדק — משמש לאזהרה כשהוא מתיישן
@@ -775,7 +787,7 @@ function seedData(){
         KALIMA_EXTRA_EXPENSE(),
         {id:uid('x'), date:"2026-12-09", title:"Eleven Bangkok Sukhumvit 11 · 9–12/12", category:"accommodation",
          amount:8411.85, currency:"THB", paidBy:"itai", split:"ratio", status:"due", note:ELEVEN_NOTE_32},
-        ...EXPENSES_32(), EXPENSE_36(), ...SPEND_2411(), ...SPEND_2511(), ...SPEND_2711(), ...SPEND_3011(), ...SPEND_0212(), ...SPEND_0212B(), ...SPEND_0212C()
+        ...EXPENSES_32(), EXPENSE_36(), ...SPEND_2411(), ...SPEND_2511(), ...SPEND_2711(), ...SPEND_3011(), ...SPEND_0212(), ...SPEND_0212B(), ...SPEND_0212C(), ...SPEND_0812()
       ],
       settlements:[{id:'s-talia-prepay', from:'talia', to:'itai', amount:4766, date:'2026-11-22', note:'לפני הטיול, על מה שהוזמן מראש'}]
     },
@@ -2800,6 +2812,11 @@ function ensureDefaults(){
       });
     });
     STATE.shared.applied0612similan = true;
+  }
+  // 8/12: אשראי של טליה 30/11–5/12, ומזומן — נשארו ฿14,380
+  if(STATE.money && STATE.money.expenses && !STATE.money.spend0812){
+    SPEND_0812().forEach(x=>{ if(!STATE.money.expenses.some(e=>e.title===x.title && e.date===x.date)) STATE.money.expenses.push(x); });
+    STATE.money.spend0812 = true;
   }
   // המפה של טליה ומל בגוגל מפות — המקומות נטענים ממנה בכל פתיחה
   if(STATE.shared && !(STATE.shared.mapLists||[]).some(m=>m.id==='wHPaAtsYL2pmB4xARWodPA')){
