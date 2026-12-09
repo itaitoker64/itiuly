@@ -532,6 +532,8 @@ const SPEND_0912 = () => [
   {id:uid('x'), date:"2026-12-09", title:"קלימה · חשבון בצ׳ק-אאוט", category:"food", amount:9074.13, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"באשראי · אוכל ושירותים במלון 5–9/12"},
   {id:uid('x'), date:"2026-12-09", title:"Burger King · 9/12", category:"food", amount:668, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"באשראי"}
 ];
+/* 9/12: לינה וטיסות ⅔–⅓, כל השאר חצי-חצי · Siam Tour כולל את הלילה על האגם ונשאר כמו לינה */
+const splitRule0912 = x => (x.split==='ratio' && !['accommodation','flights'].includes(x.category) && !/^Siam Tour/.test(x.title||'')) ? {...x, split:'equal'} : x;
 const NEW_TASKS_36 = () => [
   {id:uid('m'), owner:"itai", status:"todo", category:"הזמנות", countryId:"thailand", order:13.32, priority:"גבוהה", deadline:"2026-11-26",
    title:"לשלם ל-Siam Tour את היתרה, ฿7,500", notes:"הזמנה 5946 · voucher 8044 · בכרטיס דרך הקישור של לוקאס או ב-Wise · לשלוח צילום מסך בוואטסאפ", link:""},
@@ -775,6 +777,7 @@ function seedData(){
       spend0812:true,
       spend0912:true,
       paid0912:true,
+      split0912:true,
       prepay2211:true,
       rate:0.08981,                 // ฿1 בשקלים
       rateChecked:"2026-09-10",      // מתי נבדק — משמש לאזהרה כשהוא מתיישן
@@ -794,7 +797,7 @@ function seedData(){
         {id:uid('x'), date:"2026-12-09", title:"Eleven Bangkok Sukhumvit 11 · 9–12/12", category:"accommodation",
          amount:8411.85, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:ELEVEN_NOTE_32},
         ...EXPENSES_32(), EXPENSE_36(), ...SPEND_2411(), ...SPEND_2511(), ...SPEND_2711(), ...SPEND_3011(), ...SPEND_0212(), ...SPEND_0212B(), ...SPEND_0212C(), ...SPEND_0812(), ...SPEND_0912()
-      ],
+      ].map(splitRule0912),
       settlements:[{id:'s-talia-prepay', from:'talia', to:'itai', amount:4766, date:'2026-11-22', note:'לפני הטיול, על מה שהוזמן מראש'}]
     },
 
@@ -2833,6 +2836,11 @@ function ensureDefaults(){
   if(STATE.money && STATE.money.expenses && !STATE.money.paid0912){
     STATE.money.expenses.filter(e=>e.status!=='paid' && /^(KYN Phoenix|Eleven Bangkok|ASAI Bangkok|COSI Krabi)/.test(e.title||'')).forEach(e=>{ e.status='paid'; });
     STATE.money.paid0912 = true;
+  }
+  // 9/12: הוצאות יומיומיות חצי-חצי
+  if(STATE.money && STATE.money.expenses && !STATE.money.split0912){
+    STATE.money.expenses = STATE.money.expenses.map(splitRule0912);
+    STATE.money.split0912 = true;
   }
   // המפה של טליה ומל בגוגל מפות — המקומות נטענים ממנה בכל פתיחה
   if(STATE.shared && !(STATE.shared.mapLists||[]).some(m=>m.id==='wHPaAtsYL2pmB4xARWodPA')){
