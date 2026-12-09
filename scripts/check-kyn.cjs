@@ -17,7 +17,7 @@ assert.ok(run('balance().taliaPaid')>0);
 assert.equal(run('wallet().expenses.filter(x=>x.bookingKey==="kyn-2026-11").length'),1);
 // Corrected by the camp from 14,580 (the panoramic rate) to 12,150.
 assert.equal(run('kynPackageExpense().amount'),12150);
-assert.equal(run('kynPackageExpense().status'),'due');
+assert.equal(run('kynPackageExpense().status'),'paid');
 assert.equal(run('sh().days.flatMap(d=>d.rows).filter(r=>r.act.startsWith("חבילת KYN")).reduce((sum,r)=>sum+r.baht,0)'),12150);
 assert.equal(run('sh().days.flatMap(d=>d.rows).find(r=>r.id==="s_5_1").time'),'08:00');
 assert.equal(run('sh().days.flatMap(d=>d.rows).find(r=>r.id==="s_5_6").time'),'17:00');
