@@ -401,9 +401,9 @@ const EXPENSES_32 = () => [
   {id:uid('x'), date:"2026-11-12", title:"Thai Vietjet MSR6JW · בנגקוק ↔ פוקט", category:"flights",
    amount:12515.52, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"VZ300 26/11 09:40 · VZ303 9/12 14:00 · Deluxe לשניים, 20 ק״ג לכל אחד · שולם בכאל"},
   {id:uid('x'), date:"2026-11-23", title:"ASAI Bangkok Chinatown · 3 לילות", category:"accommodation",
-   amount:10398.09, currency:"THB", paidBy:"itai", split:"ratio", status:"due", note:"אישור 5547616403 · Roomy King City · בוקינג מחייבת אוטומטית · ביטול חינם עד 21/11"},
+   amount:10398.09, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"אישור 5547616403 · Roomy King City · בוקינג מחייבת אוטומטית · ביטול חינם עד 21/11"},
   {id:uid('x'), date:"2026-11-29", title:"COSI Krabi Ao Nang Beach · 4 לילות", category:"accommodation",
-   amount:22669.04, currency:"THB", paidBy:"itai", split:"ratio", status:"due", note:"אישור 5907714174 · זיכוי יומי לאוכל ושתייה · בוקינג מחייבת אוטומטית · ביטול חינם עד 21/11, אחר כך 50%"},
+   amount:22669.04, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"אישור 5907714174 · זיכוי יומי לאוכל ושתייה · בוקינג מחייבת אוטומטית · ביטול חינם עד 21/11, אחר כך 50%"},
   {id:uid('x'), date:"2026-12-04", title:"Khaosok Rainforest Resort · 4/12", category:"accommodation",
    amount:2600, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"אישור 6851274942 · Riverside Double Bungalow · כולל ארוחת בוקר · שולם ב-26/11 · לא מוחזר"},
   {id:uid('x'), date:"2026-12-09", title:"מונית Booking · קלימה → HKT", category:"transport",
@@ -774,6 +774,7 @@ function seedData(){
       cash0212:true,
       spend0812:true,
       spend0912:true,
+      paid0912:true,
       prepay2211:true,
       rate:0.08981,                 // ฿1 בשקלים
       rateChecked:"2026-09-10",      // מתי נבדק — משמש לאזהרה כשהוא מתיישן
@@ -791,7 +792,7 @@ function seedData(){
          amount:1931.44, currency:"ILS", paidBy:"itai", split:"ratio", status:"paid", note:KALIMA_NOTE},
         KALIMA_EXTRA_EXPENSE(),
         {id:uid('x'), date:"2026-12-09", title:"Eleven Bangkok Sukhumvit 11 · 9–12/12", category:"accommodation",
-         amount:8411.85, currency:"THB", paidBy:"itai", split:"ratio", status:"due", note:ELEVEN_NOTE_32},
+         amount:8411.85, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:ELEVEN_NOTE_32},
         ...EXPENSES_32(), EXPENSE_36(), ...SPEND_2411(), ...SPEND_2511(), ...SPEND_2711(), ...SPEND_3011(), ...SPEND_0212(), ...SPEND_0212B(), ...SPEND_0212C(), ...SPEND_0812(), ...SPEND_0912()
       ],
       settlements:[{id:'s-talia-prepay', from:'talia', to:'itai', amount:4766, date:'2026-11-22', note:'לפני הטיול, על מה שהוזמן מראש'}]
@@ -2827,6 +2828,11 @@ function ensureDefaults(){
   if(STATE.money && STATE.money.expenses && !STATE.money.spend0912){
     SPEND_0912().forEach(x=>{ if(!STATE.money.expenses.some(e=>e.title===x.title && e.date===x.date)) STATE.money.expenses.push(x); });
     STATE.money.spend0912 = true;
+  }
+  // 9/12: המלונות שסומנו "לתשלום" שולמו
+  if(STATE.money && STATE.money.expenses && !STATE.money.paid0912){
+    STATE.money.expenses.filter(e=>e.status!=='paid' && /^(KYN Phoenix|Eleven Bangkok|ASAI Bangkok|COSI Krabi)/.test(e.title||'')).forEach(e=>{ e.status='paid'; });
+    STATE.money.paid0912 = true;
   }
   // המפה של טליה ומל בגוגל מפות — המקומות נטענים ממנה בכל פתיחה
   if(STATE.shared && !(STATE.shared.mapLists||[]).some(m=>m.id==='wHPaAtsYL2pmB4xARWodPA')){

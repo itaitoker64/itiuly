@@ -502,7 +502,7 @@ const bkk = boot();
 const ax = JSON.parse(bkk('JSON.stringify(wallet().expenses.find(x=>/^ASAI/.test(x.title)))'));
 assert.equal(ax.amount, 10398.09);
 assert.equal(ax.currency, 'THB');
-assert.equal(ax.status, 'due', 'Booking charges it later');
+assert.equal(ax.status, 'paid', 'Booking charged it');
 // The forecast takes the price from the ledger, once, split across the nights or the flights.
 const nightIls = bkk('sharedRowPrice(sh().days[0].rows.find(r=>r.id==="s_1_9")).base');
 assert.ok(Math.abs(nightIls - 10398.09 * bkk('rate()') / 3) < 0.001);
