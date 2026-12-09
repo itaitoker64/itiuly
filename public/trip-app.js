@@ -528,6 +528,10 @@ const SPEND_0812 = () => [
   {id:uid('x'), date:"2026-12-05", title:"Western Union · Takua Pa", category:"other", amount:349, currency:"THB", paidBy:"talia", split:"ratio", status:"paid", note:"באשראי"},
   {id:uid('x'), date:"2026-12-08", title:"קאו סוק וקאו לאק 3–8/12 · מזומן", category:"food", amount:10990, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"מ-฿25,370 נשארו ฿14,380 ב-8/12"}
 ];
+const SPEND_0912 = () => [
+  {id:uid('x'), date:"2026-12-09", title:"קלימה · חשבון בצ׳ק-אאוט", category:"food", amount:9074.13, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"באשראי · אוכל ושירותים במלון 5–9/12"},
+  {id:uid('x'), date:"2026-12-09", title:"Burger King · 9/12", category:"food", amount:668, currency:"THB", paidBy:"itai", split:"ratio", status:"paid", note:"באשראי"}
+];
 const NEW_TASKS_36 = () => [
   {id:uid('m'), owner:"itai", status:"todo", category:"הזמנות", countryId:"thailand", order:13.32, priority:"גבוהה", deadline:"2026-11-26",
    title:"לשלם ל-Siam Tour את היתרה, ฿7,500", notes:"הזמנה 5946 · voucher 8044 · בכרטיס דרך הקישור של לוקאס או ב-Wise · לשלוח צילום מסך בוואטסאפ", link:""},
@@ -769,6 +773,7 @@ function seedData(){
       spend0212c:true,
       cash0212:true,
       spend0812:true,
+      spend0912:true,
       prepay2211:true,
       rate:0.08981,                 // ฿1 בשקלים
       rateChecked:"2026-09-10",      // מתי נבדק — משמש לאזהרה כשהוא מתיישן
@@ -787,7 +792,7 @@ function seedData(){
         KALIMA_EXTRA_EXPENSE(),
         {id:uid('x'), date:"2026-12-09", title:"Eleven Bangkok Sukhumvit 11 · 9–12/12", category:"accommodation",
          amount:8411.85, currency:"THB", paidBy:"itai", split:"ratio", status:"due", note:ELEVEN_NOTE_32},
-        ...EXPENSES_32(), EXPENSE_36(), ...SPEND_2411(), ...SPEND_2511(), ...SPEND_2711(), ...SPEND_3011(), ...SPEND_0212(), ...SPEND_0212B(), ...SPEND_0212C(), ...SPEND_0812()
+        ...EXPENSES_32(), EXPENSE_36(), ...SPEND_2411(), ...SPEND_2511(), ...SPEND_2711(), ...SPEND_3011(), ...SPEND_0212(), ...SPEND_0212B(), ...SPEND_0212C(), ...SPEND_0812(), ...SPEND_0912()
       ],
       settlements:[{id:'s-talia-prepay', from:'talia', to:'itai', amount:4766, date:'2026-11-22', note:'לפני הטיול, על מה שהוזמן מראש'}]
     },
@@ -2817,6 +2822,11 @@ function ensureDefaults(){
   if(STATE.money && STATE.money.expenses && !STATE.money.spend0812){
     SPEND_0812().forEach(x=>{ if(!STATE.money.expenses.some(e=>e.title===x.title && e.date===x.date)) STATE.money.expenses.push(x); });
     STATE.money.spend0812 = true;
+  }
+  // 9/12: חשבון קלימה בצ׳ק-אאוט ו-Burger King
+  if(STATE.money && STATE.money.expenses && !STATE.money.spend0912){
+    SPEND_0912().forEach(x=>{ if(!STATE.money.expenses.some(e=>e.title===x.title && e.date===x.date)) STATE.money.expenses.push(x); });
+    STATE.money.spend0912 = true;
   }
   // המפה של טליה ומל בגוגל מפות — המקומות נטענים ממנה בכל פתיחה
   if(STATE.shared && !(STATE.shared.mapLists||[]).some(m=>m.id==='wHPaAtsYL2pmB4xARWodPA')){
